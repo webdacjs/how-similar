@@ -1,10 +1,32 @@
 {
   "name": "how-similar",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "Module to compare similarity between strings / arrays.",
-  "main": "index.js",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "jest"
+    "typecheck": "tsc --noEmit",
+    "build": "tsup",
+    "test": "tsx --test src/*.test.ts",
+    "test:build": "npm run build && node --test dist/*.test.js"
   },
   "repository": {
     "type": "git",
@@ -20,16 +42,12 @@
   ],
   "author": "Juan Convers",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/webdacjs/how-similar/issues"
-  },
-  "homepage": "https://github.com/webdacjs/how-similar#readme",
-  "dependencies": {
-    "leven": "^2.1.0",
-    "sort-objects-array": "^1.4.1",
-    "stemmer": "^1.0.3"
+  "engines": {
+    "node": ">=22"
   },
   "devDependencies": {
-    "jest": "^23.6.0"
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3"
   }
 }
